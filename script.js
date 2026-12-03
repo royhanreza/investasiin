@@ -287,6 +287,277 @@
   });
 
   /* ------------------------------------------------------------------------
+     4B. Featured Promo Carousel + Promo Detail Modal (9 Promos) & Copy Code
+     ------------------------------------------------------------------------ */
+  const promoFeaturedTrack = document.getElementById("promoFeaturedTrack");
+  const promoPrevBtn = document.getElementById("promoPrevBtn");
+  const promoNextBtn = document.getElementById("promoNextBtn");
+  const promoCounter = document.getElementById("promoCounter");
+
+  if (promoFeaturedTrack && promoPrevBtn && promoNextBtn) {
+    const featuredSlides = Array.from(promoFeaturedTrack.querySelectorAll(".promo-featured-slide"));
+
+    function getPromoSlideStep() {
+      const first = featuredSlides[0];
+      return first ? first.getBoundingClientRect().width + 24 : 900;
+    }
+
+    function syncPromoCarousel() {
+      const step = getPromoSlideStep();
+      const maxScroll = promoFeaturedTrack.scrollWidth - promoFeaturedTrack.clientWidth;
+      const activeIdx = Math.min(
+        featuredSlides.length - 1,
+        Math.max(0, Math.round(promoFeaturedTrack.scrollLeft / step))
+      );
+      promoPrevBtn.disabled = promoFeaturedTrack.scrollLeft <= 6;
+      promoNextBtn.disabled = promoFeaturedTrack.scrollLeft >= maxScroll - 6;
+      if (promoCounter) {
+        const cur = String(activeIdx + 1).padStart(2, "0");
+        const tot = String(featuredSlides.length).padStart(2, "0");
+        promoCounter.textContent = `${cur} / ${tot}`;
+      }
+    }
+
+    promoPrevBtn.addEventListener("click", () => {
+      promoFeaturedTrack.scrollBy({ left: -getPromoSlideStep(), behavior: "smooth" });
+    });
+
+    promoNextBtn.addEventListener("click", () => {
+      promoFeaturedTrack.scrollBy({ left: getPromoSlideStep(), behavior: "smooth" });
+    });
+
+    promoFeaturedTrack.addEventListener("scroll", syncPromoCarousel, { passive: true });
+    window.addEventListener("resize", syncPromoCarousel, { passive: true });
+    syncPromoCarousel();
+  }
+
+  const PROMO_DATA = {
+    "berkah-ihajj": {
+      tag: "Promo Unggulan • Syariah",
+      period: "s.d. 31 Desember 2026",
+      title: "Berkah Akhir Tahun I-Hajj: Cashback Reksa Dana hingga Rp500.000",
+      desc: "Wujudkan rencana finansial sesuai prinsip syariah bersama Hajj Syariah Fund sekaligus ikut mendukung program CSR Haji & Umrah bagi masyarakat prasejahtera.",
+      code: "BERKAHIHAJJ",
+      img: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1000&q=80",
+      alt: "Promo Reksa Dana Syariah I-Hajj Syariah Fund di InvestasiIN",
+      terms: [
+        "Berlaku untuk seluruh investor aktif InvestasiIN (investor baru maupun eksisting).",
+        "Minimal pembelian Rp5.000.000 (berlaku kelipatan) pada produk Hajj Syariah Fund di aplikasi InvestasiIN.",
+        "Cashback berupa unit penyertaan Reksa Dana hingga Rp500.000 sesuai tier nominal investasi.",
+        "Dana CSR disalurkan dari sebagian management fee tanpa mengurangi nilai investasi nasabah."
+      ]
+    },
+    "investor-baru": {
+      tag: "Investor Baru",
+      period: "1 – 31 Desember 2026",
+      title: "InvestasiIN Pertama: Bonus Unit Reksa Dana hingga Rp100.000",
+      desc: "Khusus bagi Sobat Insight yang baru mendaftar di aplikasi InvestasiIN. Selesaikan verifikasi KYC hingga memperoleh SID dan lakukan pembelian pertama untuk menerima bonus unit Reksa Dana.",
+      code: "MULAIINSIGHT",
+      img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80",
+      alt: "Perencanaan keuangan untuk promo investor baru InvestasiIN",
+      terms: [
+        "Berlaku untuk pengguna baru yang menyelesaikan registrasi & KYC pada periode 1 – 31 Desember 2026.",
+        "Minimal pembelian pertama Rp500.000 pada produk Money Fund atau Money Syariah Fund.",
+        "Bonus unit penyertaan hingga Rp100.000 diberikan ke portofolio maksimal 14 hari bursa setelah periode berakhir.",
+        "Unit dipertahankan (holding period) minimal 30 hari kalender sejak tanggal pembelian berhasil."
+      ]
+    },
+    "rutin-berdampak": {
+      tag: "Investasi Rutin",
+      period: "Periode Desember 2026",
+      title: "Rutin Berdampak: Bebas Biaya Transaksi & Reward Unit",
+      desc: "Disiplin berinvestasi setiap bulan membantu tujuan jangka panjang lebih mudah tercapai. Nikmati bebas biaya pembelian dan reward unit bagi investor yang bertransaksi rutin.",
+      code: "RUTINBAIK",
+      img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1000&q=80",
+      alt: "Pertumbuhan investasi rutin bersama InvestasiIN",
+      terms: [
+        "Berlaku untuk pembelian rutin minimal Rp250.000 per bulan selama 3 bulan berturut-turut.",
+        "Bebas biaya pembelian (0% subscription fee) untuk seluruh produk Reksa Dana pilihan di InvestasiIN.",
+        "Reward unit penyertaan senilai Rp50.000 akan dikreditkan setelah transaksi bulan ke-3 terverifikasi.",
+        "Promo dapat digabungkan dengan manfaat kontribusi sosial CSR pada masing-masing produk."
+      ]
+    },
+    "gajian-investasi": {
+      tag: "Promo Gajian",
+      period: "25 – 31 Desember 2026",
+      title: "Payday InvestasiIN: Cashback 1% Pembelian Money Fund",
+      desc: "Sisihkan sebagian penghasilan bulanan Anda dengan bijak di akhir bulan. Dapatkan cashback 1% berupa unit penyertaan hingga Rp150.000 pada Money Fund atau Retail Cash Fund.",
+      code: "GAJIANBAIK",
+      img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80",
+      alt: "Promo gajian Payday InvestasiIN untuk Money Fund",
+      terms: [
+        "Berlaku untuk transaksi pembelian pada tanggal 25 – 31 Desember 2026 sebelum pukul 13.00 WIB.",
+        "Minimal pembelian Rp1.000.000 pada produk Money Fund atau Retail Cash Fund.",
+        "Cashback 1% maksimal Rp150.000 per investor dalam bentuk unit penyertaan Reksa Dana.",
+        "Dana tidak dicairkan selama minimal 30 hari kalender sejak tanggal penempatan."
+      ]
+    },
+    "energi-hijau": {
+      tag: "ESG & Lingkungan",
+      period: "s.d. 31 Desember 2026",
+      title: "Dukung Energi Bersih: Bonus Unit Renewable Energy Fund",
+      desc: "Turut mendorong transisi energi hijau dan terbarukan di Indonesia melalui Renewable Energy Fund, lengkap dengan bonus unit penyertaan hingga Rp250.000.",
+      code: "ENERGIHIJAU",
+      img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80",
+      alt: "Promo Renewable Energy Fund untuk mendukung energi bersih",
+      terms: [
+        "Minimal pembelian Rp2.500.000 pada produk Renewable Energy Fund melalui aplikasi InvestasiIN.",
+        "Bonus unit penyertaan hingga Rp250.000 sesuai nominal transaksi yang terverifikasi.",
+        "Periode holding minimal 60 hari kalender untuk memenuhi syarat penerimaan bonus.",
+        "Kontribusi CSR energi bersih bersumber dari sebagian management fee Insight IM."
+      ]
+    },
+    "dana-pendidikan": {
+      tag: "Rencana Pendidikan",
+      period: "s.d. 15 Januari 2027",
+      title: "Siapkan Dana Pendidikan dengan Government Fund",
+      desc: "Rencanakan masa depan pendidikan anak dan keluarga secara terukur menggunakan portofolio obligasi pemerintah Indonesia di Government Fund dengan reward unit hingga Rp300.000.",
+      code: "DIDIKCERAH",
+      img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
+      alt: "Promo dana pendidikan anak bersama Government Fund",
+      terms: [
+        "Berlaku untuk transaksi pembelian minimal Rp3.000.000 pada produk Government Fund.",
+        "Reward unit penyertaan hingga Rp300.000 dikreditkan ke portofolio setelah periode holding 60 hari.",
+        "Berlaku 1 kali per SID selama periode promo berlangsung.",
+        "Pastikan transaksi diunggah dan diverifikasi sebelum 15 Januari 2027 pukul 13.00 WIB."
+      ]
+    },
+    "ajak-sahabat": {
+      tag: "Referral",
+      period: "s.d. 31 Desember 2026",
+      title: "Ajak Sahabat InvestasiIN: Bonus Rp50.000 untuk Anda & Teman",
+      desc: "Ajak rekan kerja, sahabat, atau keluarga untuk mulai berinvestasi berdampak sosial di InvestasiIN. Anda dan teman yang mendaftar sama-sama menerima bonus unit Rp50.000.",
+      code: "AJAKSAHABAT",
+      img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+      alt: "Program referral ajak sahabat berinvestasi di InvestasiIN",
+      terms: [
+        "Pengundang harus memiliki portofolio aktif di aplikasi InvestasiIN.",
+        "Teman yang diundang menyelesaikan KYC & transaksi pertama minimal Rp500.000 dengan kode referral.",
+        "Bonus unit Rp50.000 diberikan masing-masing kepada pengundang dan teman yang diundang.",
+        "Tidak ada batas jumlah teman yang dapat diajak selama periode program."
+      ]
+    },
+    "dana-pensiun": {
+      tag: "Jangka Panjang",
+      period: "s.d. 31 Januari 2027",
+      title: "Masa Pensiun Tenang: Reward Eksklusif Wealth Fund hingga Rp400.000",
+      desc: "Persiapkan kemandirian finansial di masa pensiun melalui pertumbuhan jangka panjang pada portofolio saham unggulan Wealth Fund dengan tambahan bonus unit penyertaan.",
+      code: "PENSIUNTENANG",
+      img: "https://images.unsplash.com/photo-1516733968668-dbdce39c4651?auto=format&fit=crop&w=1000&q=80",
+      alt: "Perencanaan dana pensiun jangka panjang melalui Wealth Fund",
+      terms: [
+        "Berlaku untuk pembelian produk Wealth Fund minimal Rp5.000.000 dalam 1 transaksi.",
+        "Reward unit penyertaan hingga Rp400.000 sesuai tier nominal investasi.",
+        "Holding period minimal 90 hari kalender sejak tanggal penempatan berhasil.",
+        "Investasi Reksa Dana saham disarankan untuk horizon jangka panjang di atas 5 tahun."
+      ]
+    },
+    "diversifikasi-portofolio": {
+      tag: "Diversifikasi",
+      period: "s.d. 31 Desember 2026",
+      title: "Diversifikasi Cerdas: Bonus Unit untuk 3 Kategori Reksa Dana",
+      desc: "Terapkan prinsip “Don’t Put Your Eggs in One Basket” dengan menempatkan dana di 3 kategori berbeda (Pasar Uang, Pendapatan Tetap, dan Indeks/Saham) untuk meraih bonus ekstra Rp200.000.",
+      code: "DIVERSIFIKASI3",
+      img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+      alt: "Promo diversifikasi ke 3 kategori Reksa Dana Insight",
+      terms: [
+        "Investor melakukan pembelian minimal Rp1.000.000 pada masing-masing 3 kategori Reksa Dana Insight.",
+        "Total minimal penempatan Rp3.000.000 selama periode 1 – 31 Desember 2026.",
+        "Bonus ekstra Rp200.000 diberikan dalam bentuk unit penyertaan Money Fund.",
+        "Unit dipertahankan minimal 45 hari kalender setelah transaksi terakhir berhasil."
+      ]
+    }
+  };
+
+  const promoModal = document.getElementById("promoModal");
+  const promoModalClose = document.getElementById("promoModalClose");
+  const promoModalImg = document.getElementById("promoModalImg");
+  const promoModalTag = document.getElementById("promoModalTag");
+  const promoModalPeriod = document.getElementById("promoModalPeriod");
+  const promoModalTitle = document.getElementById("promoModalTitle");
+  const promoModalDesc = document.getElementById("promoModalDesc");
+  const promoModalCode = document.getElementById("promoModalCode");
+  const promoModalTerms = document.getElementById("promoModalTerms");
+  const promoCopyBtn = document.getElementById("promoCopyBtn");
+  const promoModalCta = document.getElementById("promoModalCta");
+  let lastPromoTrigger = null;
+
+  function openPromoModal(id, triggerEl) {
+    const promo = PROMO_DATA[id];
+    if (!promo || !promoModal) return;
+    lastPromoTrigger = triggerEl || null;
+
+    if (promoModalImg) {
+      promoModalImg.src = promo.img;
+      promoModalImg.alt = promo.alt;
+    }
+    if (promoModalTag) promoModalTag.textContent = promo.tag;
+    if (promoModalPeriod) promoModalPeriod.textContent = promo.period;
+    if (promoModalTitle) promoModalTitle.textContent = promo.title;
+    if (promoModalDesc) promoModalDesc.textContent = promo.desc;
+    if (promoModalCode) promoModalCode.textContent = promo.code;
+    if (promoCopyBtn) promoCopyBtn.textContent = "Salin Kode";
+    if (promoModalTerms) {
+      promoModalTerms.innerHTML = promo.terms.map((t) => `<li>${t}</li>`).join("");
+    }
+
+    promoModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (promoModalClose) promoModalClose.focus();
+  }
+
+  function closePromoModal() {
+    if (!promoModal || promoModal.hidden) return;
+    promoModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastPromoTrigger && typeof lastPromoTrigger.focus === "function") {
+      lastPromoTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll("[data-promo-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openPromoModal(btn.getAttribute("data-promo-id"), btn);
+    });
+  });
+
+  if (promoModalClose) {
+    promoModalClose.addEventListener("click", closePromoModal);
+  }
+
+  if (promoModal) {
+    promoModal.addEventListener("click", (event) => {
+      if (event.target === promoModal) closePromoModal();
+    });
+  }
+
+  if (promoModalCta) {
+    promoModalCta.addEventListener("click", () => {
+      closePromoModal();
+    });
+  }
+
+  if (promoCopyBtn && promoModalCode) {
+    promoCopyBtn.addEventListener("click", () => {
+      const code = promoModalCode.textContent.trim();
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      promoCopyBtn.textContent = "Kode Tersalin";
+      setTimeout(() => {
+        if (promoCopyBtn) promoCopyBtn.textContent = "Salin Kode";
+      }, 2000);
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && promoModal && !promoModal.hidden) {
+      closePromoModal();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
      5. Accessible FAQ Accordion + Category Filter
      ------------------------------------------------------------------------ */
   const faqTriggers = Array.from(document.querySelectorAll(".faq-trigger"));
