@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Simulasi &amp; Goals Planner Investasi | InvestasiIN by INSIGHT
+    </title>
+    <meta
+      name="description"
+      content="Rencanakan target dana investasi Anda dengan Goals Planner InvestasiIN. Hitung kebutuhan setoran awal (Lump Sum) dan investasi rutin bulanan secara transparan."
+    />
+
+    <!-- Official Typography from insights.id -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/favicon-investasiin.svg"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="goals-planner.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a
+          href="index.html"
+          class="brand-logo"
+          aria-label="InvestasiIN — Beranda"
+        >
+          <img
+            src="assets/logo-investasiin-white.svg"
+            alt="Logo InvestasiIN"
+            class="logo-img logo-white"
+            width="142"
+            height="48"
+          />
+          <img
+            src="assets/logo-investasiin-primary.svg"
+            alt="Logo InvestasiIN"
+            class="logo-img logo-navy"
+            width="142"
+            height="48"
+          />
+        </a>
+
+        <nav class="primary-nav" aria-label="Navigasi utama">
+          <ul class="nav-list">
+            <li><a href="index.html#tentang" class="nav-link">Tentang</a></li>
+            <li><a href="index.html#fitur" class="nav-link">Fitur</a></li>
+            <li><a href="index.html#produk" class="nav-link">Produk</a></li>
+            <li><a href="index.html#csr" class="nav-link">CSR</a></li>
+            <li><a href="index.html#promo" class="nav-link">Promo</a></li>
+            <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="index.html#unduh" class="btn-header-primary">
+            Unduh Aplikasi
+          </a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <div class="container mobile-drawer-inner">
+          <ul class="mobile-nav-list">
+            <li>
+              <a href="index.html#tentang" class="mobile-nav-link"
+                >Tentang InvestasiIN</a
+              >
+            </li>
+            <li>
+              <a href="index.html#fitur" class="mobile-nav-link"
+                >Fitur &amp; Keunggulan</a
+              >
+            </li>
+            <li>
+              <a href="index.html#produk" class="mobile-nav-link"
+                >Pilihan Produk Reksa Dana</a
+              >
+            </li>
+            <li>
+              <a href="index.html#csr" class="mobile-nav-link"
+                >CSR Movement Insight</a
+              >
+            </li>
+            <li>
+              <a href="index.html#promo" class="mobile-nav-link"
+                >Promo Terbaru</a
+              >
+            </li>
+            <li>
+              <a href="index.html#faq" class="mobile-nav-link"
+                >Pertanyaan Umum (FAQ)</a
+              >
+            </li>
+            <li>
+              <a href="#kontak" class="mobile-nav-link">Hubungi CS Insight</a>
+            </li>
+          </ul>
+          <div class="mobile-drawer-cta">
+            <a href="index.html#unduh" class="btn btn-primary btn-block"
+              >Unduh Aplikasi InvestasiIN</a
+            >
+            <a
+              href="https://insights.id/id/product"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-navy btn-block"
+            >
+              Jelajahi Produk di insights.id
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ==================== SUBPAGE HERO ==================== -->
+      <section class="planner-hero" aria-label="Pengantar Goals Planner">
+        <div class="container">
+          <div class="planner-hero-inner">
+            <nav class="planner-breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Beranda</a>
+              <span class="planner-breadcrumb-sep" aria-hidden="true">/</span>
+              <span id="gpHeroBreadcrumb" aria-current="page">Goals Planner</span>
+            </nav>
+
+            <h1 class="planner-hero-title" id="gpHeroTitle">Simulasi &amp; Goals Planner Investasi</h1>
+            <p class="planner-hero-lead" id="gpHeroLead">
+              Simulasikan kebutuhan setoran awal (<em>Lump Sum</em>) dan
+              investasi rutin bulanan Anda untuk mencapai target finansial
+              secara terukur dan terencana.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE PLANNER & SIMULATOR ==================== -->
+      <section
+        class="planner-workspace"
+        id="plannerWorkspace"
+        aria-label="Kalkulator Goals Planner dan Simulasi Investasi"
+      >
+        <div class="container">
+          <!-- Feature Navigation Tabs -->
+          <div class="planner-tabs-wrap">
+            <div
+              class="planner-tabs"
+              role="tablist"
+              aria-label="Pilih mode kalkulator investasi"
+            >
+              <button
+                type="button"
+                class="planner-tab is-active"
+                id="tabGoalsPlanner"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panelGoalsPlanner"
+                data-planner-tab="goals-planner"
+              >
+                <span class="planner-tab-icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                </span>
+                <span class="planner-tab-text">
+                  <strong>Goals Planner</strong>
+                  <span>Hitung strategi capai target dana</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="planner-tab"
+                id="tabSimulasi"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panelSimulasi"
+                data-planner-tab="simulasi-investasi"
+              >
+                <span class="planner-tab-icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="12" y1="20" x2="12" y2="10" />
+                    <line x1="18" y1="20" x2="18" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="16" />
+                  </svg>
+                </span>
+                <span class="planner-tab-text">
+                  <strong>Simulasi Investasi</strong>
+                  <span>Proyeksi hasil produk Reksa Dana INSIGHT</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== TAB PANEL 1: GOALS PLANNER ==================== -->
+          <div
+            id="panelGoalsPlanner"
+            class="planner-tab-panel"
+            role="tabpanel"
+            aria-labelledby="tabGoalsPlanner"
+          >
+          <div class="planner-grid">
+            <!-- LEFT COLUMN: INPUT CONTROLS -->
+            <div class="planner-inputs-col">
+              <!-- Card 1: Nilai & Target Investasi -->
+              <div class="planner-card">
+                <div class="planner-card-head">
+                  <span class="planner-step-badge" aria-hidden="true">1</span>
+                  <div>
+                    <h2 class="planner-card-title">
+                      Nilai &amp; Target Investasi
+                    </h2>
+                    <p class="planner-card-desc">
+                      Tentukan target dana, asumsi imbal hasil tahunan, dan
+                      jangka waktu pencapaiannya.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Field: Total Target Investasi -->
+                <div class="planner-field">
+                  <div class="planner-label-row">
+                    <label for="gpTargetInput" class="planner-label">
+                      Total Target Investasi
+                    </label>
+                  </div>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix" aria-hidden="true">Rp</span>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      id="gpTargetInput"
+                      class="planner-input"
+                      value="30.000.000"
+                      autocomplete="off"
+                      aria-describedby="gpTargetPresets"
+                    />
+                  </div>
+                  <div
+                    class="preset-row"
+                    id="gpTargetPresets"
+                    aria-label="Pilihan cepat nominal target"
+                  >
+                    <button
+                      type="button"
+                      class="preset-chip is-active"
+                      data-target-preset="30000000"
+                    >
+                      Rp 30 Jt
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-target-preset="50000000"
+                    >
+                      Rp 50 Jt
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-target-preset="100000000"
+                    >
+                      Rp 100 Jt
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-target-preset="250000000"
+                    >
+                      Rp 250 Jt
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-target-preset="500000000"
+                    >
+                      Rp 500 Jt
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Field: Asumsi Pertumbuhan Investasi -->
+                <div class="planner-field">
+                  <div class="planner-label-row">
+                    <label for="gpGrowthSlider" class="planner-label">
+                      <span>Asumsi Pertumbuhan Investasi</span>
+                      <button
+                        type="button"
+                        class="info-tip"
+                        aria-label="Penjelasan asumsi pertumbuhan investasi"
+                      >
+                        ?
+                        <span class="info-tip-bubble">
+                          Estimasi rata-rata tingkat pertumbuhan atau imbal
+                          hasil investasi per tahun (1% – 15%). Anda dapat
+                          mengacu pada tabel indeks historis di bawah.
+                        </span>
+                      </button>
+                    </label>
+                    <span class="planner-value-pill" id="gpGrowthValue"
+                      >5% / tahun</span
+                    >
+                  </div>
+                  <input
+                    type="range"
+                    id="gpGrowthSlider"
+                    class="planner-range"
+                    min="1"
+                    max="15"
+                    step="1"
+                    value="5"
+                    aria-label="Asumsi pertumbuhan investasi per tahun dalam persen"
+                  />
+                  <div class="range-ticks" aria-hidden="true">
+                    <span>1%</span>
+                    <span>4%</span>
+                    <span>8%</span>
+                    <span>12%</span>
+                    <span>15%</span>
+                  </div>
+                </div>
+
+                <!-- Field: Target Lamanya Investasi -->
+                <div class="planner-field">
+                  <div class="planner-label-row">
+                    <label for="gpDurationSlider" class="planner-label">
+                      <span>Target Lamanya Investasi</span>
+                      <button
+                        type="button"
+                        class="info-tip"
+                        aria-label="Penjelasan target lamanya investasi"
+                      >
+                        ?
+                        <span class="info-tip-bubble">
+                          Periode waktu investasi yang direncanakan untuk
+                          mencapai total target dana Anda (2 – 20 tahun).
+                        </span>
+                      </button>
+                    </label>
+                    <span class="planner-value-pill" id="gpDurationValue"
+                      >2 Tahun</span
+                    >
+                  </div>
+                  <input
+                    type="range"
+                    id="gpDurationSlider"
+                    class="planner-range"
+                    min="2"
+                    max="20"
+                    step="1"
+                    value="2"
+                    aria-label="Target lamanya investasi dalam tahun"
+                  />
+                  <div class="range-ticks" aria-hidden="true">
+                    <span>2 Thn</span>
+                    <span>6 Thn</span>
+                    <span>10 Thn</span>
+                    <span>15 Thn</span>
+                    <span>20 Thn</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Rencana Investasi Kamu -->
+              <div class="planner-card">
+                <div class="planner-card-head">
+                  <span class="planner-step-badge" aria-hidden="true">2</span>
+                  <div>
+                    <h2 class="planner-card-title">Rencana Investasi Anda</h2>
+                    <p class="planner-card-desc">
+                      Atur porsi target antara Setoran Awal (Lump Sum) dan
+                      Investasi Rutin Bulanan sesuai kemampuan Anda.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="preset-row"
+                  aria-label="Pilihan cepat pembagian porsi investasi"
+                >
+                  <button
+                    type="button"
+                    class="preset-chip is-active"
+                    data-split-preset="50"
+                  >
+                    50% / 50% Seimbang
+                  </button>
+                  <button
+                    type="button"
+                    class="preset-chip"
+                    data-split-preset="30"
+                  >
+                    30% Awal / 70% Rutin
+                  </button>
+                  <button
+                    type="button"
+                    class="preset-chip"
+                    data-split-preset="0"
+                  >
+                    100% Investasi Rutin
+                  </button>
+                  <button
+                    type="button"
+                    class="preset-chip"
+                    data-split-preset="100"
+                  >
+                    100% Lump Sum
+                  </button>
+                </div>
+
+                <div class="split-visual-bar" aria-hidden="true">
+                  <div
+                    class="split-bar-lump"
+                    id="gpSplitBarLump"
+                    style="width: 50%"
+                  ></div>
+                  <div
+                    class="split-bar-regular"
+                    id="gpSplitBarRegular"
+                    style="width: 50%"
+                  ></div>
+                </div>
+
+                <div class="split-legend">
+                  <span class="split-legend-item">
+                    <span
+                      class="legend-dot legend-dot-lump"
+                      aria-hidden="true"
+                    ></span>
+                    <span id="gpSplitLegendLump">Lump Sum (50%)</span>
+                  </span>
+                  <span class="split-legend-item">
+                    <span
+                      class="legend-dot legend-dot-regular"
+                      aria-hidden="true"
+                    ></span>
+                    <span id="gpSplitLegendRegular">Investasi Rutin (50%)</span>
+                  </span>
+                </div>
+
+                <div class="allocation-col-headers" aria-hidden="true">
+                  <span>Metode</span>
+                  <span>Bobot (%)</span>
+                  <span></span>
+                  <span>Target Nilai Investasi</span>
+                </div>
+
+                <div class="allocation-grid">
+                  <!-- Row 1: Lump Sum -->
+                  <div class="allocation-row">
+                    <div class="allocation-row-label">
+                      <strong>Setoran Awal / Lump Sum</strong>
+                      <span>Sekali di depan</span>
+                    </div>
+                    <div class="currency-input-wrap">
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        id="gpPercentLump"
+                        class="planner-input planner-input-pct"
+                        value="50"
+                        aria-label="Bobot persentase Setoran Awal Lump Sum"
+                      />
+                      <span class="input-suffix" aria-hidden="true">%</span>
+                    </div>
+                    <div class="allocation-arrow" aria-hidden="true">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </div>
+                    <div class="currency-input-wrap">
+                      <span class="currency-prefix" aria-hidden="true">Rp</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        id="gpTotalLump"
+                        class="planner-input planner-input-compact"
+                        value="15.000.000"
+                        aria-label="Target nilai investasi dari Setoran Awal Lump Sum dalam Rupiah"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Row 2: Regular Investment -->
+                  <div class="allocation-row">
+                    <div class="allocation-row-label">
+                      <strong>Investasi Rutin</strong>
+                      <span>Disiplin setiap bulan</span>
+                    </div>
+                    <div class="currency-input-wrap">
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        id="gpPercentRegular"
+                        class="planner-input planner-input-pct"
+                        value="50"
+                        aria-label="Bobot persentase Investasi Rutin Bulanan"
+                      />
+                      <span class="input-suffix" aria-hidden="true">%</span>
+                    </div>
+                    <div class="allocation-arrow" aria-hidden="true">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </div>
+                    <div class="currency-input-wrap">
+                      <span class="currency-prefix" aria-hidden="true">Rp</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        id="gpTotalRegular"
+                        class="planner-input planner-input-compact"
+                        value="15.000.000"
+                        aria-label="Target nilai investasi dari Investasi Rutin dalam Rupiah"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: LIVE RESULTS & CHART -->
+            <div class="planner-results-col">
+              <div class="result-card" aria-live="polite">
+                <div class="result-card-header">
+                  <p class="result-eyebrow">Hasil Kalkulasi Dana</p>
+                  <h2 class="result-title">Ringkasan Strategi Investasi Anda</h2>
+                  <p class="result-narrative" id="gpResultNarrative">
+                    Dalam waktu <strong>2 Tahun</strong> untuk mencapai dana
+                    yang diharapkan sebesar <strong>Rp 30.000.000</strong>, Anda
+                    cukup berinvestasi <strong>Lump Sum</strong> (sekali di
+                    depan) sebesar <strong>Rp 13.605.442</strong> dan
+                    berinvestasi secara <strong>Regular Investment</strong>
+                    (rutin) setiap bulan sebesar <strong>Rp 595.571</strong>.
+                  </p>
+                </div>
+
+                <div class="result-card-body">
+                  <!-- KPI Cards -->
+                  <div class="kpi-grid">
+                    <div class="kpi-tile kpi-tile-lump">
+                      <span class="kpi-label">Setoran Awal (Lump Sum)</span>
+                      <strong class="kpi-amount" id="gpKpiLumpAmount"
+                        >Rp 13.605.442</strong
+                      >
+                      <span class="kpi-sub" id="gpKpiLumpSub"
+                        >Sekali di depan • target porsi Rp 15.000.000</span
+                      >
+                    </div>
+
+                    <div class="kpi-tile kpi-tile-regular">
+                      <span class="kpi-label">Investasi Rutin Bulanan</span>
+                      <strong class="kpi-amount" id="gpKpiRegularAmount"
+                        >Rp 595.571 / bln</strong
+                      >
+                      <span class="kpi-sub" id="gpKpiRegularSub"
+                        >Selama 24 bulan • target porsi Rp 15.000.000</span
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Principal vs Gain Breakdown -->
+                  <div class="breakdown-strip">
+                    <div class="breakdown-item">
+                      <span>Total Pokok Disetor</span>
+                      <strong id="gpBreakdownPrincipal">Rp 27.899.146</strong>
+                    </div>
+                    <div class="breakdown-item breakdown-item-gain">
+                      <span>Potensi Imbal Hasil</span>
+                      <strong id="gpBreakdownGain">+Rp 2.100.854</strong>
+                    </div>
+                    <div class="breakdown-item">
+                      <span>Target Dana Akhir</span>
+                      <strong id="gpBreakdownTarget">Rp 30.000.000</strong>
+                    </div>
+                  </div>
+
+                  <!-- Stacked Area Projection Chart -->
+                  <div class="chart-box">
+                    <div class="chart-header">
+                      <span class="chart-title"
+                        >Proyeksi Akumulasi Dana per Tahun</span
+                      >
+                      <div class="chart-legend">
+                        <span class="split-legend-item">
+                          <span
+                            class="legend-dot legend-dot-lump"
+                            aria-hidden="true"
+                          ></span>
+                          <span>Lump Sum</span>
+                        </span>
+                        <span class="split-legend-item">
+                          <span
+                            class="legend-dot legend-dot-regular"
+                            aria-hidden="true"
+                          ></span>
+                          <span>Rutin Bulanan</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="chart-stage" id="gpChartStage">
+                      <svg
+                        id="gpChartSvg"
+                        class="chart-svg"
+                        viewBox="0 0 540 230"
+                        role="img"
+                        aria-label="Grafik proyeksi pertumbuhan investasi dari tahun ke-0 hingga tahun target"
+                      ></svg>
+                      <div
+                        class="chart-tooltip"
+                        id="gpChartTooltip"
+                        aria-hidden="true"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <!-- Action CTA -->
+                  <div class="result-cta-group">
+                    <a
+                      href="index.html#unduh"
+                      class="btn btn-primary btn-block"
+                    >
+                      Mulai Wujudkan Target di InvestasiIN
+                    </a>
+                    <a
+                      href="index.html#produk"
+                      class="btn btn-outline-navy btn-block"
+                    >
+                      Lihat Pilihan Produk Reksa Dana INSIGHT
+                    </a>
+                  </div>
+
+                  <p class="result-disclaimer-mini">
+                    Hasil perhitungan merupakan simulasi ilustratif berdasarkan
+                    asumsi imbal hasil yang Anda pilih dan bukan merupakan
+                    jaminan kinerja investasi di masa mendatang.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- ==================== TAB PANEL 2: SIMULASI INVESTASI (INSIGHTS.ID FLOW) ==================== -->
+          <div
+            id="panelSimulasi"
+            class="planner-tab-panel"
+            role="tabpanel"
+            aria-labelledby="tabSimulasi"
+            hidden
+          >
+            <div class="planner-grid">
+              <!-- LEFT COLUMN: 3-STEP SIMULASI INVESTASI FORM -->
+              <div class="planner-inputs-col">
+                <form class="planner-card" id="simForm" novalidate>
+                  <div class="planner-card-head">
+                    <span class="planner-step-badge" aria-hidden="true">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <line x1="12" y1="20" x2="12" y2="10" />
+                        <line x1="18" y1="20" x2="18" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="16" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h2 class="planner-card-title">Simulasi Investasi</h2>
+                      <p class="planner-card-desc">
+                        &ldquo;Tujuan tanpa rencana hanyalah sebuah
+                        harapan&rdquo;
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Vertical Step Flow matching insights.id/id -->
+                  <div class="sim-timeline">
+                    <!-- Step 1: Monthly Investment -->
+                    <div class="sim-step">
+                      <div class="sim-step-rail" aria-hidden="true">
+                        <span class="sim-step-dot">1</span>
+                        <span class="sim-step-line"></span>
+                      </div>
+                      <div class="sim-step-body">
+                        <label for="simMonthlyInput" class="planner-label">
+                          Uang yang akan Anda investasikan setiap bulan
+                        </label>
+                        <div class="currency-input-wrap sim-input-space">
+                          <span class="currency-prefix" aria-hidden="true"
+                            >Rp</span
+                          >
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            id="simMonthlyInput"
+                            class="planner-input"
+                            value="1.000.000"
+                            placeholder="0"
+                            autocomplete="off"
+                            required
+                          />
+                        </div>
+                        <div
+                          class="preset-row"
+                          aria-label="Pilihan cepat investasi bulanan"
+                        >
+                          <button
+                            type="button"
+                            class="preset-chip"
+                            data-sim-preset="500000"
+                          >
+                            Rp 500 Rb
+                          </button>
+                          <button
+                            type="button"
+                            class="preset-chip is-active"
+                            data-sim-preset="1000000"
+                          >
+                            Rp 1 Jt
+                          </button>
+                          <button
+                            type="button"
+                            class="preset-chip"
+                            data-sim-preset="2500000"
+                          >
+                            Rp 2,5 Jt
+                          </button>
+                          <button
+                            type="button"
+                            class="preset-chip"
+                            data-sim-preset="5000000"
+                          >
+                            Rp 5 Jt
+                          </button>
+                          <button
+                            type="button"
+                            class="preset-chip"
+                            data-sim-preset="10000000"
+                          >
+                            Rp 10 Jt
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 2: Product Selection -->
+                    <div class="sim-step">
+                      <div class="sim-step-rail" aria-hidden="true">
+                        <span class="sim-step-dot">2</span>
+                        <span class="sim-step-line"></span>
+                      </div>
+                      <div class="sim-step-body">
+                        <label for="simProductSelect" class="planner-label">
+                          Produk yang dipilih
+                        </label>
+                        <div class="sim-select-wrap sim-input-space">
+                          <select
+                            id="simProductSelect"
+                            class="sim-select"
+                            required
+                          >
+                            <optgroup label="Reksa Dana Pasar Uang">
+                              <option value="iRetcash" selected>
+                                REKSA DANA INSIGHT RETAIL CASH (I-RETAIL CASH) — 5,18%/tahun
+                              </option>
+                              <option value="iMoney">
+                                REKSA DANA INSIGHT MONEY (I-MONEY) — 5,15%/tahun
+                              </option>
+                              <option value="iMosy">
+                                REKSA DANA INSIGHT MONEY SYARIAH (I-MONEY SYARIAH) — 4,98%/tahun
+                              </option>
+                            </optgroup>
+                            <optgroup label="Reksa Dana Pendapatan Tetap">
+                              <option value="iAsna">
+                                REKSA DANA SYARIAH PENDAPATAN TETAP INSIGHT ELITE FUND — 5,00%/tahun
+                              </option>
+                              <option value="iGolf B">
+                                REKSA DANA FIXED INCOME INSIGHT TRIM GOLF PRO ACCELERATION FUND (I-GOLF) KELAS B — 4,39%/tahun
+                              </option>
+                              <option value="iRenewable">
+                                REKSA DANA INSIGHT RENEWABLE ENERGY FUND (I-RENEWABLE) — 4,26%/tahun
+                              </option>
+                              <option value="iHajj">
+                                REKSA DANA HAJI SYARIAH (I-HAJJ SYARIAH FUND) — 3,76%/tahun
+                              </option>
+                              <option value="iGolf A">
+                                REKSA DANA FIXED INCOME INSIGHT TRIM GOLF PRO ACCELERATION FUND (I-GOLF) KELAS A — 2,22%/tahun
+                              </option>
+                            </optgroup>
+                          </select>
+                          <span class="sim-select-chevron" aria-hidden="true">
+                            <svg
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                          </span>
+                        </div>
+                        <p class="sim-helper-note">
+                          *Nilai return adalah estimasi saat ini (kinerja 1
+                          tahun terakhir)
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Step 3: Duration (1 Year Fixed per insights.id/id) -->
+                    <div class="sim-step sim-step-last">
+                      <div class="sim-step-rail" aria-hidden="true">
+                        <span class="sim-step-dot">3</span>
+                      </div>
+                      <div class="sim-step-body">
+                        <span class="planner-label">
+                          Waktu mengumpulkan uang dalam 1 tahun
+                        </span>
+                        <div class="sim-duration-pill sim-input-space">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                          </svg>
+                          <div>
+                            <strong>1 Tahun (12 Bulan)</strong>
+                            <span
+                              >Mengacu pada kinerja historis 1 tahun terakhir
+                              produk terpilih</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sim-form-footer">
+                    <div class="sim-good-job">
+                      <strong>Good Job!</strong>
+                      <span>Sekarang ayo lihat hasil strategimu</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                      Lihat Hasil
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- RIGHT COLUMN: SIMULASI INVESTASI RESULTS -->
+              <div class="planner-results-col" id="simResultPanel">
+                <div class="result-card" aria-live="polite">
+                  <div class="result-card-header">
+                    <p class="result-eyebrow">Hasil Simulasi Investasi</p>
+                    <h2 class="result-title">
+                      Dengan strategimu, mimpi bukan lagi sekadar angan!
+                    </h2>
+                    <p class="result-narrative" id="simResultNarrative">
+                      Dengan investasi rutin sebesar
+                      <strong>Rp 1.000.000 / bulan</strong> selama
+                      <strong>1 tahun</strong> pada produk terpilih, estimasi
+                      dana Anda di akhir periode mencapai
+                      <strong>Rp 12.342.087</strong>.
+                    </p>
+                  </div>
+
+                  <div class="result-card-body">
+                    <!-- Main Result KPIs (matching insights.id C9) -->
+                    <div class="kpi-grid">
+                      <div class="kpi-tile kpi-tile-lump">
+                        <span class="kpi-label"
+                          >Total Uang di Akhir Periode</span
+                        >
+                        <strong class="kpi-amount" id="simTotalAccumulated"
+                          >Rp 12.342.087</strong
+                        >
+                        <span class="kpi-sub" id="simTotalPrincipalSub"
+                          >Dari total modal Rp 12.000.000</span
+                        >
+                      </div>
+
+                      <div class="kpi-tile kpi-tile-regular">
+                        <span class="kpi-label">Keuntungan Bersih</span>
+                        <strong
+                          class="kpi-amount sim-profit-value"
+                          id="simNetProfit"
+                          >+Rp 342.087</strong
+                        >
+                        <span class="kpi-sub" id="simProfitPctSub"
+                          >Estimasi pengembangan bunga berbunga</span
+                        >
+                      </div>
+                    </div>
+
+                    <!-- Strategi Section (exact 3 items from insights.id) -->
+                    <p class="sim-strategy-heading">Strategi Investasi Anda</p>
+                    <div class="breakdown-strip">
+                      <div class="breakdown-item">
+                        <span>Investasi per Bulan</span>
+                        <strong id="simStratMonthly">Rp 1.000.000</strong>
+                      </div>
+                      <div class="breakdown-item">
+                        <span>Return Investasi</span>
+                        <strong id="simStratReturn">5,18% / tahun</strong>
+                      </div>
+                      <div class="breakdown-item">
+                        <span>Jangka Waktu</span>
+                        <strong id="simStratDuration">1 tahun</strong>
+                      </div>
+                    </div>
+
+                    <!-- Monthly Accumulation Chart (Bulan 1 - 12) -->
+                    <div class="chart-box">
+                      <div class="chart-header">
+                        <span class="chart-title"
+                          >Proyeksi Akumulasi per Bulan (12 Bulan)</span
+                        >
+                        <div class="chart-legend">
+                          <span class="split-legend-item">
+                            <span
+                              class="legend-dot legend-dot-lump"
+                              aria-hidden="true"
+                            ></span>
+                            <span>Total Modal</span>
+                          </span>
+                          <span class="split-legend-item">
+                            <span
+                              class="legend-dot legend-dot-regular"
+                              aria-hidden="true"
+                            ></span>
+                            <span>Keuntungan</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="chart-stage" id="simChartStage">
+                        <svg
+                          id="simChartSvg"
+                          class="chart-svg"
+                          viewBox="0 0 540 220"
+                          role="img"
+                          aria-label="Grafik proyeksi akumulasi investasi bulanan selama 12 bulan"
+                        ></svg>
+                        <div
+                          class="chart-tooltip"
+                          id="simChartTooltip"
+                          aria-hidden="true"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <!-- Disclaimer matching insights.id -->
+                    <div class="sim-disclaimer-box">
+                      <strong>Disclaimer</strong>
+                      <p id="simDisclaimerText">
+                        Jika Anda mulai berinvestasi di produk REKSA DANA
+                        INSIGHT RETAIL CASH (I-RETAIL CASH) selama 1 tahun sejak
+                        satu tahun yang lalu.
+                      </p>
+                    </div>
+
+                    <!-- Action CTA -->
+                    <div class="result-cta-group">
+                      <a
+                        href="index.html#unduh"
+                        class="btn btn-primary btn-block"
+                      >
+                        Mulai Investasi di InvestasiIN
+                      </a>
+                      <a
+                        href="index.html#produk"
+                        class="btn btn-outline-navy btn-block"
+                      >
+                        Pelajari Detail Produk Reksa Dana INSIGHT
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HISTORICAL INDEX BENCHMARK TABLE ==================== -->
+      <section
+        class="benchmark-section"
+        id="gpBenchmarkSection"
+        aria-label="Referensi Kinerja Historis Indeks"
+      >
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Acuan Historis Pasar</p>
+            <h2 class="section-title">
+              Referensi Tingkat Pertumbuhan Indeks Reksa Dana
+            </h2>
+            <p class="section-lead">
+              Gunakan data historis kinerja rata-rata tahunan
+              (<em>Annualized Return</em>) berbagai indeks berikut sebagai
+              referensi dalam menentukan asumsi pertumbuhan investasi Anda.
+            </p>
+          </div>
+
+          <div class="benchmark-card">
+            <div class="benchmark-table-wrap">
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th scope="col">No</th>
+                    <th scope="col">Nama Indeks</th>
+                    <th scope="col">
+                      Periode 30 Des 2008 – 30 Des 2023 (15 Tahun)
+                    </th>
+                    <th scope="col">Annualized Return</th>
+                    <th scope="col">Terapkan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td class="benchmark-name">
+                      Indeks Harga Saham Gabungan (IHSG)
+                    </td>
+                    <td>436,58%</td>
+                    <td>
+                      <span class="benchmark-return-badge">12% / thn</span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-apply-rate"
+                        data-apply-rate="12"
+                      >
+                        Gunakan 12%
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td class="benchmark-name">Indeks Reksa Dana Saham</td>
+                    <td>144,91%</td>
+                    <td>
+                      <span class="benchmark-return-badge">6% / thn</span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-apply-rate"
+                        data-apply-rate="6"
+                      >
+                        Gunakan 6%
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td class="benchmark-name">Indeks Reksa Dana Campuran</td>
+                    <td>175,91%</td>
+                    <td>
+                      <span class="benchmark-return-badge">7% / thn</span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-apply-rate"
+                        data-apply-rate="7"
+                      >
+                        Gunakan 7%
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td class="benchmark-name">
+                      Indeks Reksa Dana Pendapatan Tetap
+                    </td>
+                    <td>145,50%</td>
+                    <td>
+                      <span class="benchmark-return-badge">6% / thn</span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-apply-rate"
+                        data-apply-rate="6"
+                      >
+                        Gunakan 6%
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td class="benchmark-name">
+                      Indeks Reksa Dana Pasar Uang*
+                    </td>
+                    <td>65,37%</td>
+                    <td>
+                      <span class="benchmark-return-badge">3% / thn</span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-apply-rate"
+                        data-apply-rate="3"
+                      >
+                        Gunakan 3%
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="benchmark-footnote">
+              *Perhitungan Indeks Reksa Dana Pasar Uang dimulai sejak 28 Des
+              2012. Sumber: Infovesta. Kinerja masa lalu tidak mencerminkan
+              kinerja masa datang.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" id="kontak">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <img
+              src="assets/logo-investasiin-navy.svg"
+              alt="InvestasiIN"
+              class="footer-logo"
+              width="148"
+              height="50"
+            />
+            <p class="footer-about">
+              InvestasiIN adalah aplikasi investasi Reksa Dana online yang
+              diciptakan dan dikembangkan oleh
+              <strong>PT Insight Investments Management</strong> yang berizin
+              dan diawasi oleh Otoritas Jasa Keuangan (OJK).
+            </p>
+            <div class="powered-by">
+              <span>Didukung oleh:</span>
+              <a
+                href="https://insights.id/id"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Kunjungi website utama PT Insight Investments Management"
+              >
+                <img
+                  src="assets/logo-insight.svg"
+                  alt="PT Insight Investments Management"
+                  class="insight-logo"
+                  width="124"
+                  height="54"
+                />
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-col-title">Navigasi</h3>
+            <ul class="footer-links">
+              <li><a href="index.html#tentang">Tentang InvestasiIN</a></li>
+              <li><a href="index.html#fitur">Fitur &amp; Keunggulan</a></li>
+              <li><a href="index.html#produk">Produk Reksa Dana</a></li>
+              <li><a href="goals-planner.html">Goals Planner</a></li>
+              <li><a href="index.html#csr">CSR Movement Insight</a></li>
+              <li><a href="index.html#promo">Promo Terbaru</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-col-title">Legal &amp; Informasi</h3>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="https://investasiin.insights.id/syarat-dan-ketentuan.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Syarat &amp; Ketentuan</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://investasiin.insights.id/kebijakan-privacy.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Kebijakan Privasi</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://insights.id/id"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Website Utama INSIGHT</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-contact-col">
+            <h3 class="footer-col-title">Hubungi CS Insight</h3>
+            <ul class="contact-list">
+              <li>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <div>
+                  <span class="contact-label">WhatsApp</span>
+                  <a
+                    href="https://wa.me/6281119239201"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >0811-1923-9201</a
+                  >
+                </div>
+              </li>
+              <li>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                  <path
+                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"
+                  />
+                </svg>
+                <div>
+                  <span class="contact-label">Call Center</span>
+                  <a href="tel:+622129333078">021-29 333 078</a>
+                </div>
+              </li>
+              <li>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:cs@insights.id">cs@insights.id</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-disclaimer">
+          <p>
+            <strong>Perhatian:</strong> Investasi melalui Reksa Dana mengandung
+            risiko. Calon pemodal wajib membaca dan memahami prospektus sebelum
+            memutuskan untuk berinvestasi melalui Reksa Dana. Kinerja masa lalu
+            tidak mencerminkan kinerja masa datang. PT Insight Investments
+            Management berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).
+          </p>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; <span id="currentYear">2026</span> PT Insight Investments
+            Management. Seluruh hak cipta dilindungi.
+          </p>
+          <p>InvestasiIN — Transforming Investment Into Social Impact</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script src="goals-planner.js" defer></script>
+  </body>
+</html>

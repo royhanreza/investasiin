@@ -25,18 +25,20 @@
       header.classList.remove("is-scrolled");
     }
 
-    // Highlight current section link gently
-    const scrollPos = window.scrollY + 140;
-    let activeId = "";
-    for (const sec of sections) {
-      if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
-        activeId = "#" + sec.id;
-        break;
+    // Highlight current section link gently (only on pages with in-page sections)
+    if (sections.length > 0) {
+      const scrollPos = window.scrollY + 140;
+      let activeId = "";
+      for (const sec of sections) {
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          activeId = "#" + sec.id;
+          break;
+        }
       }
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === activeId);
+      });
     }
-    navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === activeId);
-    });
   }
 
   window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
